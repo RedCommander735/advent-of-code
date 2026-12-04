@@ -5,7 +5,7 @@ use crate::{AOCHelper, Part};
 const HELPER: AOCHelper = AOCHelper { year: 2026, day: 2 };
 
 pub fn main() {
-    let data = HELPER.get_data(false);
+    let data = HELPER.get_data();
     HELPER.print_result(Part::One, part_1(&data));
     HELPER.print_result(Part::Two, part_2(&data));
 }
@@ -75,17 +75,19 @@ mod tests {
 
     #[test]
     fn test_part_1() {
-        assert_eq!(part_1(&"obbvb"), 16);
-        assert_eq!(part_1(&"roygbv"), 11);
-        assert_eq!(part_1(&"vbgyor"), 30);
-        assert_eq!(part_1(&"vvvvvv"), 35);
+        let data = HELPER.get_test_data();
+        assert_eq!(part_1(&data[0]), 16);
+        assert_eq!(part_1(&data[1]), 11);
+        assert_eq!(part_1(&data[2]), 30);
+        assert_eq!(part_1(&data[3]), 35);
     }
 
     #[test]
     fn test_part_2() {
-        assert_eq!(part_2(&"rybryb"), 32);
-        assert_eq!(part_2(&"vrvbvg"), 33);
-        assert_eq!(part_2(&"groovyyoyo"), 55);
-        assert_eq!(part_2(&"roygbvroygbvroygbv"), 103);
+        let data = HELPER.get_test_data();
+        assert_eq!(part_2(&data[4]), 32);
+        assert_eq!(part_2(&data[5]), 33);
+        assert_eq!(part_2(&data[6]), 55);
+        assert_eq!(part_2(&data[7]), 103);
     }
 }
