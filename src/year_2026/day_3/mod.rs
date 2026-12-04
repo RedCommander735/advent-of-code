@@ -1,4 +1,5 @@
-use std::collections::HashMap;
+use std::cmp::max;
+use std::collections::{HashMap, HashSet};
 use crate::{AOCHelper, Part};
 
 const HELPER: AOCHelper = AOCHelper { year: 2026, day: 3 };
@@ -6,11 +7,46 @@ const HELPER: AOCHelper = AOCHelper { year: 2026, day: 3 };
 pub fn main() {
     let data = HELPER.get_data();
     HELPER.print_result(Part::One, part_1(&data));
-    HELPER.print_result(Part::Two, part_2(&data));
+    // HELPER.print_result(Part::Two, part_2(&data));
 }
 
 fn part_1(data: &str) -> i64 {
-    todo!()
+    let mut first: Vec<(usize, usize)> = Vec::new();
+    let mut map: HashMap<usize, HashSet<usize>> = HashMap::new();
+
+    let max_size = max(data.lines().next().unwrap().len(), data.lines().count());
+
+    for (line_idx, line) in data.lines().enumerate() {
+        for (idx, char) in line.chars().enumerate() {
+            if char == '#' {
+                first.push((idx, line_idx));
+                if let Some(l) = map.get_mut(&line_idx) {
+                    l.insert(idx);
+                } else {
+                    map.insert(line_idx, HashSet::from([idx]));
+                };
+            }
+        }
+    }
+
+    let mut counter: i64 = 0;
+
+    for (x, y) in first {
+        for i in 1..max_size {
+            let row = y + i;
+            let column = x + i;
+            // Same row
+            if map.get(&y).is_some() && map.get(&y).unwrap().contains(&column)
+                // Same column
+                && map.get(&row).is_some() && map.get(&row).unwrap().contains(&x)
+                // bottom right
+                && map.get(&row).unwrap().contains(&column) {
+                counter += 1;
+            }
+        }
+    }
+
+    counter
 }
 
 fn part_2(data: &str) -> i64 {
